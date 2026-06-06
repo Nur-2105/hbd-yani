@@ -59,11 +59,11 @@
 
     <!-- Pemutar Musik (Ya Man Salaita Bikulli Anbiya) -->
     <audio id="bg-music" loop>
-        <source src="/asset/music/Ya Man Salaita Bikulli Anbiya Ringtone __ Islamic Lirik Ringtone 2023 __ Musical Sahil (320).mp3" type="audio/mpeg">
+        <source src="./asset/music/Ya Man Salaita Bikulli Anbiya Ringtone __ Islamic Lirik Ringtone 2023 __ Musical Sahil (320).mp3" type="audio/mpeg">
     </audio>
 
     <!-- Tombol Musik Melayang -->
-    <button id="music-btn" onclick="toggleMusic()" class="fixed top-4 right-4 z-50 bg-white/90 backdrop-blur-md p-3.5 rounded-full shadow-lg text-purple-600 hover:scale-110 transition duration-300 border border-purple-200">
+    <button id="music-btn" onclick="toggleMusic()" class="fixed top-4 right-4 z-50 bg-white/90 backdrop-blur-md p-3.5 rounded-full shadow-lg text-purple-600 hover:scale-110 transition duration-300">
         <i id="music-icon" class="fas fa-music"></i>
     </button>
 
@@ -113,7 +113,7 @@
             <div class="relative w-full max-w-[340px] h-[460px] flex items-center justify-center">
                 
                 <!-- TAMPILAN KADO TERTUTUP (Sebelum Diklik) -->
-                <div id="closed-box" onclick="openBox()" class="absolute inset-0 bg-gradient-to-br from-purple-600 to-indigo-700 rounded-2xl flex flex-col items-center justify-center border-4 border-purple-300 shadow-2xl cursor-pointer hover:scale-102 transition-all duration-300 z-30">
+                <div id="closed-box" onclick="openBox()" class="absolute inset-0 bg-gradient-to-br from-purple-600 to-indigo-700 rounded-2xl flex flex-col items-center justify-center border-4 border-purple-800 shadow-2xl cursor-pointer hover:shadow-purple-400/50 transition-all duration-200 z-20">
                     <!-- Pita Kado -->
                     <div class="absolute top-0 bottom-0 w-8 bg-yellow-400"></div>
                     <div class="absolute left-0 right-0 h-8 bg-yellow-400"></div>
@@ -130,7 +130,7 @@
                 </div>
 
                 <!-- TAMPILAN KADO TERBUKA -->
-                <div id="opened-box" class="absolute inset-0 bg-white rounded-2xl p-5 flex flex-col items-center justify-between border-4 border-purple-400 text-center shadow-2xl scale-0 opacity-0 transition-all duration-700 ease-out z-20 overflow-hidden">
+                <div id="opened-box" class="absolute inset-0 bg-white rounded-2xl p-5 flex flex-col items-center justify-between border-4 border-purple-400 text-center shadow-2xl scale-0 opacity-0 transition-all duration-500 z-30">
                     <div class="absolute inset-0 bg-purple-50/50 opacity-80 rounded-xl"></div>
                     
                     <div class="relative z-10 flex flex-col items-center w-full h-full justify-between py-2">
@@ -143,14 +143,14 @@
                         <!-- Polaroid Utama (Foto di Gunung) -->
                         <div class="w-full max-w-[210px] bg-white p-3 pb-6 shadow-lg border border-purple-100 transform -rotate-2 my-2">
                             <div class="aspect-square w-full bg-purple-100 rounded-sm overflow-hidden mb-2">
-                                <img src="/asset/image/me-you.jpg" alt="Foto Yani Berdua" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=400';">
+                                <img src="./asset/image/me-you.jpg" alt="Foto Yani Berdua" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1464207687429-7505649dae38?w=400&h=400&fit=crop'">
                             </div>
                             <p class="font-serif-aesthetic text-purple-800 text-base font-bold">Momen Manis di Puncak ⛰️💜</p>
                         </div>
                         
                         <!-- Tombol Baca Surat -->
                         <div class="w-full px-2 mb-1">
-                            <button onclick="showLetter()" class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white text-xs md:text-sm font-bold py-3 px-5 rounded-xl shadow-lg transform hover:scale-102 transition-all border border-purple-400/20">
+                            <button onclick="showLetter()" class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white text-xs md:text-sm font-bold py-3 rounded-xl shadow-lg transition duration-200">
                                 Baca Surat Spesial Untukmu 💌
                             </button>
                         </div>
@@ -174,7 +174,7 @@
                 <!-- Foto 1: Ayank -->
                 <div class="polaroid transform -rotate-3 rounded-md mx-auto max-w-sm w-full">
                     <div class="aspect-square overflow-hidden rounded-sm bg-purple-100 mb-3 border border-purple-50">
-                        <img src="/asset/image/day21.jpg" alt="Foto Gunung Berdua" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=400';">
+                        <img src="./asset/image/day21.jpg" alt="Foto Gunung Berdua" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1464207687429-7505649dae38?w=400&h=400&fit=crop'">
                     </div>
                     <p class="font-serif-aesthetic text-purple-800 text-center text-lg font-bold">Ayank miyau ⛰️💜</p>
                 </div>
@@ -182,7 +182,7 @@
                 <!-- Foto 2: Profil Bunga Merah -->
                 <div class="polaroid transform rotate-3 rounded-md mx-auto max-w-sm w-full">
                     <div class="aspect-square overflow-hidden rounded-sm bg-purple-100 mb-3 border border-purple-50">
-                        <img src="/asset/image/my1.jpg" alt="Yani Hijab Bunga" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&q=80&w=400';">
+                        <img src="./asset/image/my1.jpg" alt="Yani Hijab Bunga" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1502041917128-1aa500764cbd?w=400&h=400&fit=crop'">
                     </div>
                     <p class="font-serif-aesthetic text-purple-800 text-center text-lg font-bold">Anggun Sekali di Antara Bunga-bunga 🌹✨</p>
                 </div>
@@ -190,7 +190,7 @@
                 <!-- Foto 3: Selfie Kacamata Berdua -->
                 <div class="polaroid transform -rotate-2 rounded-md mx-auto max-w-sm w-full">
                     <div class="aspect-square overflow-hidden rounded-sm bg-purple-100 mb-3 border border-purple-50">
-                        <img src="/asset/image/ibu-anak.jpg" alt="Selfie Kacamata Berdua" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&q=80&w=400';">
+                        <img src="./asset/image/ibu-anak.jpg" alt="Selfie Kacamata Berdua" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1517630612202-e1bb9ff89f60?w=400&h=400&fit=crop'">
                     </div>
                     <p class="font-serif-aesthetic text-purple-800 text-center text-lg font-bold">ciee sama mom nieh 📸</p>
                 </div>
@@ -198,7 +198,7 @@
                 <!-- Foto 4: Anak Cerewet -->
                 <div class="polaroid transform rotate-2 rounded-md mx-auto max-w-sm w-full">
                     <div class="aspect-square overflow-hidden rounded-sm bg-purple-100 mb-3 border border-purple-50">
-                        <img src="/asset/image/anak-cerewet.png" alt="Anak Cerewet" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&q=80&w=400';">
+                        <img src="./asset/image/anak-cerewet.png" alt="Anak Cerewet" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=400&h=400&fit=crop'">
                     </div>
                     <p class="font-serif-aesthetic text-purple-800 text-center text-lg font-bold">Si Cerewet Kesayangan yang Selalu Bikin Rame! 📣❤️</p>
                 </div>
@@ -206,7 +206,7 @@
                 <!-- Foto 5: Candid HP Berdua -->
                 <div class="polaroid transform -rotate-3 rounded-md mx-auto max-w-sm w-full">
                     <div class="aspect-square overflow-hidden rounded-sm bg-purple-100 mb-3 border border-purple-50">
-                        <img src="/asset/image/my.jpg" alt="Fokus HP" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&q=80&w=400';">
+                        <img src="./asset/image/my.jpg" alt="Fokus HP" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop'">
                     </div>
                     <p class="font-serif-aesthetic text-purple-800 text-center text-lg font-bold">Lagi Serius Lihat Apa Sih? 📱😂</p>
                 </div>
@@ -214,7 +214,7 @@
                 <!-- Foto 7: Malu Malu Tutup Muka bubuy -->
                 <div class="polaroid transform -rotate-1 rounded-md mx-auto max-w-sm w-full md:col-span-2 lg:col-span-1">
                     <div class="aspect-square overflow-hidden rounded-sm bg-purple-100 mb-3 border border-purple-50">
-                        <img src="/asset/image/bubuy.jpg" alt="Foto Malu Malu" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=400';">
+                        <img src="./asset/image/bubuy.jpg" alt="Foto Malu Malu" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=400&h=400&fit=crop'">
                     </div>
                     <p class="font-serif-aesthetic text-purple-800 text-center text-lg font-bold">Ciee, Ada yang Malu-Malu Kucing Nih... 🫣</p>
                 </div>
@@ -241,12 +241,12 @@
             <div class="text-purple-700 space-y-3.5 my-4 text-sm md:text-base text-left leading-relaxed max-h-60 overflow-y-auto pr-1">
                 <p>Hai Yani! ✨</p>
                 <p>Selamat ulang tahun yang luar biasa manis! Hari ini adalah hari penting untuk merayakan kelahiranmu pada tanggal 8 Juni 2007.</p>
-                <p>Semoga di usiamu saat ini, segala pintu kebaikan dibukakan lebar untukmu. Semoga kamu selalu dikaruniai kesehatan, kebahagiaan sejati, dan kecerdasan untuk melangkah meraih semua impian besarmu.</p>
+                <p>Semoga di usiamu saat ini, segala pintu kebaikan dibukakan lebar untukmu. Semoga kamu selalu dikaruniai kesehatan, kebahagiaan sejati, dan kecerdasan untuk melangkah meraih semua impianmu.</p>
                 <p>Tetaplah menjadi dirimu yang baik hati, selalu bersinar, dan membanggakan orang-orang di sekitarmu. Selamat berbahagia di hari ulang tahunmu!</p>
                 <p class="text-right font-serif-aesthetic text-purple-800 text-xl mt-4">- Dari Seseorang yang Peduli ❤️</p>
             </div>
             
-            <button onclick="closeLetter()" class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold py-3.5 rounded-2xl shadow-lg hover:from-purple-700 hover:to-indigo-700 transition">
+            <button onclick="closeLetter()" class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold py-3.5 rounded-2xl shadow-lg hover:from-purple-700 hover:to-indigo-700 transition duration-200">
                 Aamiin Yra • Tutup 💜
             </button>
         </div>
@@ -409,4 +409,3 @@
     </script>
 </body>
 </html>
-
