@@ -1,0 +1,412 @@
+<DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun Yani! 💜</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 50%, #d8b4fe 100%);
+        }
+        .font-serif-aesthetic {
+            font-family: 'Dancing Script', cursive;
+        }
+        /* Animasi melayang untuk elemen background */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .floating-element {
+            animation: float 5s ease-in-out infinite;
+        }
+        .delay-1 { animation-delay: 1s; }
+        .delay-2 { animation-delay: 2s; }
+        
+        /* Polarisasi Frame */
+        .polaroid {
+            background: white;
+            padding: 12px 12px 24px 12px;
+            box-shadow: 0 8px 24px rgba(124, 58, 237, 0.15);
+            transition: transform 0.3s ease;
+        }
+        .polaroid:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            z-index: 40;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden text-purple-900 relative">
+
+    <!-- Dekorasi Background Melayang -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+        <span class="absolute top-10 left-10 text-4xl floating-element opacity-40">✨</span>
+        <span class="absolute top-40 right-12 text-3xl floating-element delay-1 opacity-50">💜</span>
+        <span class="absolute bottom-32 left-8 text-4xl floating-element delay-2 opacity-40">🎈</span>
+        <span class="absolute bottom-20 right-16 text-3xl floating-element delay-1 opacity-50">✨</span>
+        <span class="absolute top-1/2 left-1/4 text-2xl floating-element delay-2 opacity-30">💖</span>
+    </div>
+
+    <!-- Pemutar Musik (Ya Man Salaita Bikulli Anbiya) -->
+    <audio id="bg-music" loop>
+        <source src="/asset/music/Ya Man Salaita Bikulli Anbiya Ringtone __ Islamic Lirik Ringtone 2023 __ Musical Sahil (320).mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Tombol Musik Melayang -->
+    <button id="music-btn" onclick="toggleMusic()" class="fixed top-4 right-4 z-50 bg-white/90 backdrop-blur-md p-3.5 rounded-full shadow-lg text-purple-600 hover:scale-110 transition duration-300 border border-purple-200">
+        <i id="music-icon" class="fas fa-music"></i>
+    </button>
+
+    <!-- Bagian Header -->
+    <header class="w-full text-center py-8 px-4 z-10">
+        <div class="inline-block bg-white/60 backdrop-blur-sm px-6 py-2 rounded-full shadow-sm mb-4 border border-purple-200/50">
+            <span class="text-sm font-semibold tracking-wider uppercase text-purple-700">Hari Spesial Yani</span>
+        </div>
+        <h1 class="text-5xl md:text-7xl font-serif-aesthetic text-purple-800 drop-shadow-md mb-2">
+            Selamat Ulang Tahun, Yani!
+        </h1>
+        <p class="text-md md:text-lg text-purple-700 font-medium">08 Juni 2007 • Hari Istimewamu ✨</p>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow flex flex-col items-center justify-center px-4 z-10 max-w-4xl mx-auto w-full mb-12">
+        
+        <!-- Timer Perjalanan Usia -->
+        <section class="w-full bg-white/75 backdrop-blur-md rounded-3xl p-6 md:p-8 shadow-xl border border-purple-100 text-center mb-8">
+            <h3 class="text-lg font-bold text-purple-800 mb-4">Perjalanan Indah Usiamu 🌟</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-purple-100/50 p-4 rounded-2xl border border-purple-200/50">
+                    <span id="years-val" class="block text-3xl font-extrabold text-purple-700">--</span>
+                    <span class="text-xs text-purple-600 uppercase font-bold tracking-wider">Tahun</span>
+                </div>
+                <div class="bg-purple-100/50 p-4 rounded-2xl border border-purple-200/50">
+                    <span id="months-val" class="block text-3xl font-extrabold text-purple-700">--</span>
+                    <span class="text-xs text-purple-600 uppercase font-bold tracking-wider">Bulan</span>
+                </div>
+                <div class="bg-purple-100/50 p-4 rounded-2xl border border-purple-200/50">
+                    <span id="days-val" class="block text-3xl font-extrabold text-purple-700">--</span>
+                    <span class="text-xs text-purple-600 uppercase font-bold tracking-wider">Hari</span>
+                </div>
+                <div class="bg-purple-100/50 p-4 rounded-2xl border border-purple-200/50">
+                    <span id="hours-val" class="block text-3xl font-extrabold text-purple-700">--</span>
+                    <span class="text-xs text-purple-600 uppercase font-bold tracking-wider">Jam Berlalu</span>
+                </div>
+            </div>
+            <p class="text-sm text-purple-600 mt-4 italic">"Setiap detik perjalanan hidupmu adalah cerita yang sangat berharga."</p>
+        </section>
+
+        <!-- Kado Virtual (Explosion Box) - UKURAN SEMPURNA TIDAK TERPOTONG -->
+        <section class="w-full flex flex-col items-center mb-10">
+            <h3 id="instruction-text" class="text-xl font-bold text-purple-800 mb-2 text-center">Ketuk Kado Di Bawah Ini! 🎁</h3>
+            <p id="instruction-sub" class="text-sm text-purple-600 mb-6 text-center">Sentuh kadonya untuk meledakkan kejutan foto manis di dalamnya</p>
+            
+            <div class="relative w-full max-w-[340px] h-[460px] flex items-center justify-center">
+                
+                <!-- TAMPILAN KADO TERTUTUP (Sebelum Diklik) -->
+                <div id="closed-box" onclick="openBox()" class="absolute inset-0 bg-gradient-to-br from-purple-600 to-indigo-700 rounded-2xl flex flex-col items-center justify-center border-4 border-purple-300 shadow-2xl cursor-pointer hover:scale-102 transition-all duration-300 z-30">
+                    <!-- Pita Kado -->
+                    <div class="absolute top-0 bottom-0 w-8 bg-yellow-400"></div>
+                    <div class="absolute left-0 right-0 h-8 bg-yellow-400"></div>
+                    
+                    <!-- Pita atas bergoyang -->
+                    <div class="absolute -top-5 w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center shadow-md animate-bounce">
+                        <i class="fas fa-ribbon text-3xl text-yellow-600"></i>
+                    </div>
+                    
+                    <div class="z-10 text-center px-6 py-4 bg-purple-900/70 rounded-2xl backdrop-blur-md border border-white/20">
+                        <p class="text-yellow-300 font-extrabold tracking-widest animate-pulse text-base">BUKA KADO YANI 💜</p>
+                        <p class="text-white text-xs mt-2">Ketuk sekali di sini!</p>
+                    </div>
+                </div>
+
+                <!-- TAMPILAN KADO TERBUKA -->
+                <div id="opened-box" class="absolute inset-0 bg-white rounded-2xl p-5 flex flex-col items-center justify-between border-4 border-purple-400 text-center shadow-2xl scale-0 opacity-0 transition-all duration-700 ease-out z-20 overflow-hidden">
+                    <div class="absolute inset-0 bg-purple-50/50 opacity-80 rounded-xl"></div>
+                    
+                    <div class="relative z-10 flex flex-col items-center w-full h-full justify-between py-2">
+                        <!-- Header Box Terbuka -->
+                        <div>
+                            <h4 class="text-xl md:text-2xl font-bold text-purple-800 font-serif-aesthetic">Happy Sweet Day Yani!</h4>
+                            <p class="text-[10px] text-purple-600 font-bold uppercase tracking-widest mt-0.5">🎉 EXPLOSION BOX TERBUKA 🎉</p>
+                        </div>
+
+                        <!-- Polaroid Utama (Foto di Gunung) -->
+                        <div class="w-full max-w-[210px] bg-white p-3 pb-6 shadow-lg border border-purple-100 transform -rotate-2 my-2">
+                            <div class="aspect-square w-full bg-purple-100 rounded-sm overflow-hidden mb-2">
+                                <img src="/asset/image/me-you.jpg" alt="Foto Yani Berdua" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=400';">
+                            </div>
+                            <p class="font-serif-aesthetic text-purple-800 text-base font-bold">Momen Manis di Puncak ⛰️💜</p>
+                        </div>
+                        
+                        <!-- Tombol Baca Surat -->
+                        <div class="w-full px-2 mb-1">
+                            <button onclick="showLetter()" class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white text-xs md:text-sm font-bold py-3 px-5 rounded-xl shadow-lg transform hover:scale-102 transition-all border border-purple-400/20">
+                                Baca Surat Spesial Untukmu 💌
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- MEMORY LANE GALLERY -->
+        <section id="memory-gallery" class="w-full mt-10 opacity-0 translate-y-10 transition-all duration-1000 ease-out hidden">
+            <div class="text-center mb-8">
+                <h3 class="text-3xl font-serif-aesthetic font-bold text-purple-800">Galeri Kenangan Terindah 🌸</h3>
+                <div class="w-16 h-1 bg-purple-400 mx-auto mt-2 rounded-full"></div>
+                <p class="text-xs text-purple-600 mt-2">Gulir ke bawah untuk melihat semua foto manismu!</p>
+            </div>
+
+            <!-- Grid Foto Gaya Scrapbook/Polaroid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-4">
+                
+                <!-- Foto 1: Ayank -->
+                <div class="polaroid transform -rotate-3 rounded-md mx-auto max-w-sm w-full">
+                    <div class="aspect-square overflow-hidden rounded-sm bg-purple-100 mb-3 border border-purple-50">
+                        <img src="/asset/image/day21.jpg" alt="Foto Gunung Berdua" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=400';">
+                    </div>
+                    <p class="font-serif-aesthetic text-purple-800 text-center text-lg font-bold">Ayank miyau ⛰️💜</p>
+                </div>
+
+                <!-- Foto 2: Profil Bunga Merah -->
+                <div class="polaroid transform rotate-3 rounded-md mx-auto max-w-sm w-full">
+                    <div class="aspect-square overflow-hidden rounded-sm bg-purple-100 mb-3 border border-purple-50">
+                        <img src="/asset/image/my1.jpg" alt="Yani Hijab Bunga" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&q=80&w=400';">
+                    </div>
+                    <p class="font-serif-aesthetic text-purple-800 text-center text-lg font-bold">Anggun Sekali di Antara Bunga-bunga 🌹✨</p>
+                </div>
+
+                <!-- Foto 3: Selfie Kacamata Berdua -->
+                <div class="polaroid transform -rotate-2 rounded-md mx-auto max-w-sm w-full">
+                    <div class="aspect-square overflow-hidden rounded-sm bg-purple-100 mb-3 border border-purple-50">
+                        <img src="/asset/image/ibu-anak.jpg" alt="Selfie Kacamata Berdua" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&q=80&w=400';">
+                    </div>
+                    <p class="font-serif-aesthetic text-purple-800 text-center text-lg font-bold">ciee sama mom nieh 📸</p>
+                </div>
+
+                <!-- Foto 4: Anak Cerewet -->
+                <div class="polaroid transform rotate-2 rounded-md mx-auto max-w-sm w-full">
+                    <div class="aspect-square overflow-hidden rounded-sm bg-purple-100 mb-3 border border-purple-50">
+                        <img src="/asset/image/anak-cerewet.png" alt="Anak Cerewet" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&q=80&w=400';">
+                    </div>
+                    <p class="font-serif-aesthetic text-purple-800 text-center text-lg font-bold">Si Cerewet Kesayangan yang Selalu Bikin Rame! 📣❤️</p>
+                </div>
+
+                <!-- Foto 5: Candid HP Berdua -->
+                <div class="polaroid transform -rotate-3 rounded-md mx-auto max-w-sm w-full">
+                    <div class="aspect-square overflow-hidden rounded-sm bg-purple-100 mb-3 border border-purple-50">
+                        <img src="/asset/image/my.jpg" alt="Fokus HP" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&q=80&w=400';">
+                    </div>
+                    <p class="font-serif-aesthetic text-purple-800 text-center text-lg font-bold">Lagi Serius Lihat Apa Sih? 📱😂</p>
+                </div>
+
+                <!-- Foto 7: Malu Malu Tutup Muka bubuy -->
+                <div class="polaroid transform -rotate-1 rounded-md mx-auto max-w-sm w-full md:col-span-2 lg:col-span-1">
+                    <div class="aspect-square overflow-hidden rounded-sm bg-purple-100 mb-3 border border-purple-50">
+                        <img src="/asset/image/bubuy.jpg" alt="Foto Malu Malu" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=400';">
+                    </div>
+                    <p class="font-serif-aesthetic text-purple-800 text-center text-lg font-bold">Ciee, Ada yang Malu-Malu Kucing Nih... 🫣</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Popup Surat Ucapan -->
+    <div id="letter-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl border-4 border-purple-300 relative transform scale-90 transition-transform duration-300" id="letter-content">
+            <!-- Tombol Tutup -->
+            <button onclick="closeLetter()" class="absolute top-4 right-4 text-purple-400 hover:text-purple-600 text-2xl">
+                <i class="fas fa-times-circle"></i>
+            </button>
+            
+            <div class="text-center">
+                <span class="text-4xl">💌</span>
+                <h3 class="text-3xl font-serif-aesthetic text-purple-800 mt-2">Spesial Untuk Yani</h3>
+                <div class="w-24 h-1 bg-purple-300 mx-auto my-3 rounded-full"></div>
+            </div>
+            
+            <div class="text-purple-700 space-y-3.5 my-4 text-sm md:text-base text-left leading-relaxed max-h-60 overflow-y-auto pr-1">
+                <p>Hai Yani! ✨</p>
+                <p>Selamat ulang tahun yang luar biasa manis! Hari ini adalah hari penting untuk merayakan kelahiranmu pada tanggal 8 Juni 2007.</p>
+                <p>Semoga di usiamu saat ini, segala pintu kebaikan dibukakan lebar untukmu. Semoga kamu selalu dikaruniai kesehatan, kebahagiaan sejati, dan kecerdasan untuk melangkah meraih semua impian besarmu.</p>
+                <p>Tetaplah menjadi dirimu yang baik hati, selalu bersinar, dan membanggakan orang-orang di sekitarmu. Selamat berbahagia di hari ulang tahunmu!</p>
+                <p class="text-right font-serif-aesthetic text-purple-800 text-xl mt-4">- Dari Seseorang yang Peduli ❤️</p>
+            </div>
+            
+            <button onclick="closeLetter()" class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold py-3.5 rounded-2xl shadow-lg hover:from-purple-700 hover:to-indigo-700 transition">
+                Aamiin Yra • Tutup 💜
+            </button>
+        </div>
+    </div>
+
+    <!-- Bagian Footer -->
+    <footer class="w-full text-center py-6 text-xs text-purple-600/80 z-10 border-t border-purple-200/50 bg-white/30 backdrop-blur-xs">
+        <p>Created with Love for Yani • 2026</p>
+    </footer>
+
+    <!-- Logika JavaScript -->
+    <script>
+        // Tanggal Lahir Yani: 08 Juni 2007
+        const birthDate = new Date("2007-06-08T00:00:00");
+
+        // Perhitungan Perjalanan Usia Yani
+        function updateAgeCounter() {
+            const now = new Date();
+            let diffMs = now - birthDate;
+            
+            let ageDate = new Date(diffMs);
+            let years = ageDate.getUTCFullYear() - 1970;
+            let months = ageDate.getUTCMonth();
+            let days = ageDate.getUTCDate() - 1;
+            let hours = ageDate.getUTCHours();
+
+            years = Math.max(0, years);
+            months = Math.max(0, months);
+            days = Math.max(0, days);
+            hours = Math.max(0, hours);
+
+            document.getElementById("years-val").innerText = years;
+            document.getElementById("months-val").innerText = months;
+            document.getElementById("days-val").innerText = days;
+            document.getElementById("hours-val").innerText = hours;
+        }
+
+        setInterval(updateAgeCounter, 1000);
+        updateAgeCounter();
+
+        // Musik Latar Belakang (Menggunakan lagu pilihan user)
+        const music = document.getElementById("bg-music");
+        
+        function toggleMusic() {
+            const icon = document.getElementById("music-icon");
+            const btn = document.getElementById("music-btn");
+
+            if (music.paused) {
+                music.volume = 0.8; // Set volume lagu agar terdengar jernih
+                music.play().then(() => {
+                    icon.className = "fas fa-volume-up animate-pulse";
+                    btn.classList.add("bg-purple-200");
+                }).catch(err => {
+                    console.log("Menunggu interaksi pengguna untuk audio.");
+                });
+            } else {
+                music.pause();
+                icon.className = "fas fa-volume-mute";
+                btn.classList.remove("bg-purple-200");
+            }
+        }
+
+        // Buka Kado Virtual
+        function openBox() {
+            const closedBox = document.getElementById("closed-box");
+            const openedBox = document.getElementById("opened-box");
+            const memoryGallery = document.getElementById("memory-gallery");
+            const instText = document.getElementById("instruction-text");
+            const instSub = document.getElementById("instruction-sub");
+
+            // Efek transisi menyembunyikan kotak tertutup dan memekarkan kotak terbuka
+            closedBox.classList.add("scale-0", "opacity-0");
+            setTimeout(() => {
+                closedBox.style.display = "none";
+                
+                // Mekarkan kotak isi
+                openedBox.classList.remove("scale-0", "opacity-0");
+                openedBox.classList.add("scale-100", "opacity-100");
+                
+                // Ubah instruksi atas
+                instText.innerText = "Kado Berhasil Dibuka! 🎁🎉";
+                instSub.innerText = "Sentuh tombol surat di dalam kado untuk membaca ucapan!";
+
+                // Munculkan Galeri Memori Indah secara halus
+                memoryGallery.classList.remove("hidden");
+                setTimeout(() => {
+                    memoryGallery.classList.remove("opacity-0", "translate-y-10");
+                    memoryGallery.classList.add("opacity-100", "translate-y-0");
+                }, 100);
+                
+                // Ledakan konfeti utama yang meriah!
+                triggerEpicConfetti();
+                
+                // Putar musik otomatis jika belum diputar
+                if (music.paused) {
+                    toggleMusic();
+                }
+            }, 300);
+        }
+
+        // Animasi Konfeti Ledakan Indah
+        function triggerEpicConfetti() {
+            var duration = 4 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 4,
+                    angle: 60,
+                    spread: 60,
+                    origin: { x: 0, y: 0.8 },
+                    colors: ['#a855f7', '#c084fc', '#e9d5ff', '#fbbf24', '#ff007f']
+                });
+                confetti({
+                    particleCount: 4,
+                    angle: 120,
+                    spread: 60,
+                    origin: { x: 1, y: 0.8 },
+                    colors: ['#a855f7', '#c084fc', '#e9d5ff', '#fbbf24', '#ff007f']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // Kontrol Modal Surat Spesial
+        function showLetter() {
+            const modal = document.getElementById("letter-modal");
+            const content = document.getElementById("letter-content");
+            
+            modal.classList.remove("hidden");
+            setTimeout(() => {
+                modal.classList.add("opacity-100");
+                content.classList.remove("scale-90");
+                content.classList.add("scale-100");
+            }, 50);
+
+            // Taburan konfeti lembut dari atas
+            confetti({
+                particleCount: 50,
+                spread: 80,
+                origin: { y: 0.5 }
+            });
+        }
+
+        function closeLetter() {
+            const modal = document.getElementById("letter-modal");
+            const content = document.getElementById("letter-content");
+            
+            modal.classList.remove("opacity-100");
+            content.classList.remove("scale-100");
+            content.classList.add("scale-90");
+            
+            setTimeout(() => {
+                modal.classList.add("hidden");
+            }, 300);
+        }
+    </script>
+</body>
+</html>
+
